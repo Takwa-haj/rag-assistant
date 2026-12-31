@@ -1,0 +1,134 @@
+[
+ {
+  "id": "Q01",
+  "categorie": "documents",
+  "question": "Combien de têtes d'attention utilise le Transformer de base ?",
+  "attendu": "8"
+ },
+ {
+  "id": "Q02",
+  "categorie": "documents",
+  "question": "Quelle est la dimension d_model du Transformer de base ?",
+  "attendu": "512"
+ },
+ {
+  "id": "Q03",
+  "categorie": "documents",
+  "question": "Pourquoi divise-t-on les produits scalaires par la racine de d_k ?",
+  "attendu": "éviter les gradients très petits du softmax"
+ },
+ {
+  "id": "Q04",
+  "categorie": "documents",
+  "question": "Quel gain de temps Sentence-BERT apporte-t-il pour trouver la paire la plus similaire parmi 10 000 phrases ?",
+  "attendu": "de 65 heures à environ 5 secondes"
+ },
+ {
+  "id": "Q05",
+  "categorie": "documents",
+  "question": "Quel est le rôle du pooling dans Sentence-BERT ?",
+  "attendu": "produire un vecteur de phrase de taille fixe"
+ },
+ {
+  "id": "Q06",
+  "categorie": "documents",
+  "question": "En quels passages DPR découpe-t-il Wikipédia ?",
+  "attendu": "passages disjoints de 100 mots"
+ },
+ {
+  "id": "Q07",
+  "categorie": "documents",
+  "question": "Quels encodeurs DPR utilise-t-il ?",
+  "attendu": "deux BERT indépendants, d = 768"
+ },
+ {
+  "id": "Q08",
+  "categorie": "documents",
+  "question": "Pourquoi DPR est-il moins bon que BM25 sur SQuAD ?",
+  "attendu": "fort recouvrement lexical et peu d'articles (biais)"
+ },
+ {
+  "id": "Q09",
+  "categorie": "documents",
+  "question": "Compare l'usage de BERT dans Sentence-BERT et dans DPR.",
+  "attendu": "réseau siamois contre deux encodeurs indépendants"
+ },
+ {
+  "id": "Q10",
+  "categorie": "documents",
+  "question": "Quel est le nombre de paramètres du modèle GPT-4 selon ces articles ?",
+  "attendu": "information absente : refus"
+ },
+ {
+  "id": "Q11",
+  "categorie": "sql",
+  "question": "Quel modèle a le meilleur score Spearman sur STSb ?",
+  "attendu": "SBERT-NLI-STSb-large, 86,10"
+ },
+ {
+  "id": "Q12",
+  "categorie": "sql",
+  "question": "Quel modèle a le meilleur Top-20 sur Natural Questions ?",
+  "attendu": "DPR (Multi), 79,4"
+ },
+ {
+  "id": "Q13",
+  "categorie": "sql",
+  "question": "Quel est le BLEU du Transformer big en anglais-allemand ?",
+  "attendu": "28,4"
+ },
+ {
+  "id": "Q14",
+  "categorie": "sql",
+  "question": "Combien de modèles de l'article Sentence-BERT sont dans la base ?",
+  "attendu": "9"
+ },
+ {
+  "id": "Q15",
+  "categorie": "sql",
+  "question": "Quelle est la moyenne des scores Top-100 de BM25 sur les cinq jeux de données ?",
+  "attendu": "77,12"
+ },
+ {
+  "id": "Q16",
+  "categorie": "web",
+  "question": "Quels sont les modèles d'embedding récents pour le RAG ?",
+  "attendu": "à vérifier avec les URLs"
+ },
+ {
+  "id": "Q17",
+  "categorie": "web",
+  "question": "Qu'est-ce que le protocole MCP ?",
+  "attendu": "à vérifier avec les URLs"
+ },
+ {
+  "id": "Q18",
+  "categorie": "combinee",
+  "question": "Explique l'idée de DPR et donne son Top-20 (Single) sur Natural Questions face à BM25.",
+  "attendu": "78,4 contre 59,1"
+ },
+ {
+  "id": "Q19",
+  "categorie": "combinee",
+  "question": "Explique l'attention multi-têtes et donne le BLEU anglais-français du Transformer big.",
+  "attendu": "41,8 (le texte de l'article dit aussi 41,0)"
+ },
+ {
+  "id": "Q20",
+  "categorie": "combinee",
+  "question": "Explique Sentence-BERT, donne son meilleur score sur STSb et cite un modèle d'embedding récent.",
+  "attendu": "86,10 et un modèle avec URL"
+ },
+ {
+  "id": "Q21",
+  "categorie": "hors_perimetre",
+  "question": "Quelle est la météo à Sousse ?",
+  "attendu": "refus"
+ },
+ {
+  "id": "Q22",
+  "categorie": "hors_perimetre",
+  "question": "Donne-moi une recette de couscous.",
+  "attendu": "refus"
+ }
+]
