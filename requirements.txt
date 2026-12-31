@@ -1,0 +1,17 @@
+streamlit>=1.40
+pymupdf>=1.24
+langchain-text-splitters>=0.3
+transformers>=4.45,<5
+torch>=2.2
+chromadb>=0.5
+openai>=1.40
+python-dotenv>=1.0
+pandas>=2.0
+pytest>=8.0
+PyMySQL
+langchain-core>=1.0
+langchain-groq>=1.0
+langgraph>=1.0
+tavily-python
+mcp>=2,<3
+matplotlib
