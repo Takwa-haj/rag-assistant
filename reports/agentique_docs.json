@@ -1,0 +1,227 @@
+{
+ "modele": "openai/gpt-oss-120b",
+ "temperature": 0.1,
+ "top_k": 4,
+ "resultats": [
+  {
+   "id": "Q01",
+   "categorie": "documents",
+   "question": "Combien de têtes d'attention utilise le Transformer de base ?",
+   "attendu": "8",
+   "reponse": "Je n'ai pas trouvé d'information suffisante pour répondre.",
+   "sources": [],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Combien de têtes d'attention utilise le Transformer de base ? » : échec (Passages insuffisants.)",
+    "  recherche « Combien de têtes d'attention utilise le Transformer de base ? » : 4 passage(s)",
+    "  recherche « number of attention heads in base Transformer model » : 4 passage(s)",
+    "reflection 1 : valide"
+   ],
+   "llm_calls": 5,
+   "input_tokens": 1958,
+   "output_tokens": 675,
+   "duration_s": 4.692,
+   "total_tokens": 2633
+  },
+  {
+   "id": "Q02",
+   "categorie": "documents",
+   "question": "Quelle est la dimension d_model du Transformer de base ?",
+   "attendu": "512",
+   "reponse": "La dimension d_model du modèle Transformer « base » est de 2048 [1][2].\n\n⚠️ Réponse non entièrement vérifiée.",
+   "sources": [
+    "attention_is_all_you_need.pdf p.9",
+    "attention_is_all_you_need.pdf p.9"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Quelle est la dimension d_model du Transformer de base ? » : succès",
+    "  recherche « Quelle est la dimension d_model du Transformer de base ? » : 4 passage(s)",
+    "reflection 1 : La réponse cite [1] alors que l'élément fourni utilise la référence [3]; la citation ne correspond pas aux données d'appui.",
+    "plan : documents",
+    "agent documents « Quelle est la dimension d_model du modèle Transformer « base », selon l'article [3] ? » : succès",
+    "  recherche « Quelle est la dimension d_model du modèle Transformer « base », selon l'article [3] ? » : 4 passage(s)",
+    "  recherche « Transformer base model d_model size » : 4 passage(s)",
+    "reflection 2 : Les références sont incorrectes : la réponse cite [2] qui n'existe pas et ne cite pas le document [3] fourni, même si l'affirmation (dimension 2048) est correcte."
+   ],
+   "llm_calls": 9,
+   "input_tokens": 4218,
+   "output_tokens": 1933,
+   "duration_s": 41.591,
+   "total_tokens": 6151
+  },
+  {
+   "id": "Q03",
+   "categorie": "documents",
+   "question": "Pourquoi divise-t-on les produits scalaires par la racine de d_k ?",
+   "attendu": "éviter les gradients très petits du softmax",
+   "reponse": "Dans l’article, les produits scalaires entre la requête \\(q\\) et la clé \\(k\\) ont une variance qui croît avec la dimension \\(d_k\\) : si chaque composante de \\(q\\) et \\(k\\) est une variable aléatoire indépendante de moyenne 0 et de variance 1, alors le produit scalaire \\(q\\!\\cdot\\!k=\\sum_{i=1}^{d_k} q_i k_i\\) possède une variance égale à \\(d_k\\) [1].  \nCette croissance de la variance entraîne des valeurs de dot‑product très grandes, ce qui rend la fonction softmax très « pointue » (les différences d’énergie sont amplifiées) et diminue la stabilité numérique ainsi que le flux de gradients pendant l’apprentissage.  \nDiviser le produit scalaire par \\(\\sqrt{d_k}\\) normalise sa variance à 1, ce qui maintient les valeurs d’entrée du softmax dans une plage raisonnable et facilite l’apprentissage.  \n\n**Référence** : [1] expose la variance du produit scalaire et justifie le facteur de normalisation \\(\\sqrt{d_k}\\).",
+   "sources": [
+    "attention_is_all_you_need.pdf p.4"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Dans l'article sur les Transformers, pourquoi les produits scalaires sont-ils divisés par la racine carrée de d_k ? » : succès",
+    "  recherche « Dans l'article sur les Transformers, pourquoi les produits scalaires sont-ils divisés par la racine carrée de d_k ? » : 4 passage(s)",
+    "reflection 1 : valide"
+   ],
+   "llm_calls": 3,
+   "input_tokens": 1572,
+   "output_tokens": 760,
+   "duration_s": 15.604,
+   "total_tokens": 2332
+  },
+  {
+   "id": "Q04",
+   "categorie": "documents",
+   "question": "Quel gain de temps Sentence-BERT apporte-t-il pour trouver la paire la plus similaire parmi 10 000 phrases ?",
+   "attendu": "de 65 heures à environ 5 secondes",
+   "reponse": "Cette demande est hors de mon domaine (NLP, recherche d'information, RAG) ou je n'ai pas su la planifier.",
+   "sources": [],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : aucun agent"
+   ],
+   "llm_calls": 1,
+   "input_tokens": 227,
+   "output_tokens": 139,
+   "duration_s": 7.995,
+   "total_tokens": 366
+  },
+  {
+   "id": "Q05",
+   "categorie": "documents",
+   "question": "Quel est le rôle du pooling dans Sentence-BERT ?",
+   "attendu": "produire un vecteur de phrase de taille fixe",
+   "reponse": "Le pooling sert à **agréger les vecteurs de sortie de BERT (ou RoBERTa) en un vecteur de taille fixe qui représente la phrase entière**.  \nEn ajoutant une opération de pooling (CLS‑token, moyenne ou max‑over‑time), SBERT transforme les représentations token‑wise en un **embedding de phrase** utilisable pour le calcul de similarité (cosine) ou d’autres tâches [1].  \n\nLe choix de la stratégie de pooling influence également la qualité des embeddings : la stratégie MEAN ou le token CLS donnent de meilleurs résultats que le max‑pooling dans certains réglages [2].  \n\n**Rôle du pooling :** fournir un embedding de dimension constante à partir des sorties de BERT, ce qui rend possible la comparaison efficace de phrases. [1]\n\n⚠️ Réponse non entièrement vérifiée.",
+   "sources": [
+    "sentence_bert.pdf p.3",
+    "sentence_bert.pdf p.8"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Quel est le rôle du pooling dans le modèle Sentence-BERT ? » : succès",
+    "  recherche « Quel est le rôle du pooling dans le modèle Sentence-BERT ? » : 4 passage(s)",
+    "reflection 1 : La réponse couvre bien la question, mais certaines affirmations sont référencées avec des citations [1] et [2] qui ne figurent pas parmi les éléments fournis (les éléments citent [2] et [4]). Ainsi, toutes les affirmations ne sont pas correctement soutenues par les éléments donnés.",
+    "plan : documents",
+    "agent documents « Dans l'article sur Sentence‑BERT, quelles sont les références bibliographiques correspondant aux citations [2] et [4] mentionnées dans la description du rôle du pooling ? » : échec (Passages insuffisants.)",
+    "  recherche « Dans l'article sur Sentence‑BERT, quelles sont les références bibliographiques correspondant aux citations [2] et [4] mentionnées dans la description du rôle du pooling ? » : 4 passage(s)",
+    "  recherche « Sentence-BERT pooling role citations 2 and 4 references » : 4 passage(s)",
+    "reflection 2 : La réponse couvre bien le rôle du pooling, mais les références citées ([1] et [2]) ne correspondent pas aux citations présentes dans les éléments fournis ([2] et [4]). De plus, l'affirmation sur l'influence du choix de la stratégie de pooling cite [2] alors que l'élément source indique [4]. Ainsi, toutes les affirmations ne sont pas correctement soutenues par les éléments."
+   ],
+   "llm_calls": 8,
+   "input_tokens": 4129,
+   "output_tokens": 2078,
+   "duration_s": 55.791,
+   "total_tokens": 6207
+  },
+  {
+   "id": "Q06",
+   "categorie": "documents",
+   "question": "En quels passages DPR découpe-t-il Wikipédia ?",
+   "attendu": "passages disjoints de 100 mots",
+   "reponse": "Le passage où il est indiqué que le modèle DPR découpe (split) Wikipédia est le suivant : [1].\n\n⚠️ Réponse non entièrement vérifiée.",
+   "sources": [
+    "dense_passage_retrieval.pdf p.4"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Dans l'article sur DPR, quels sont les passages en lesquels le modèle DPR découpe Wikipédia ? » : succès",
+    "  recherche « Dans l'article sur DPR, quels sont les passages en lesquels le modèle DPR découpe Wikipédia ? » : 4 passage(s)",
+    "reflection 1 : La réponse ne répond pas correctement à la question : elle indique un seul passage ([1]) alors que les éléments fournis indiquent que le passage pertinent est [2]. De plus, l'affirmation de la réponse n'est pas soutenue par les éléments fournis, créant une incohérence.",
+    "plan : documents",
+    "agent documents « Quel est le passage [2] qui indique comment le modèle DPR découpe Wikipédia ? » : échec (Passages insuffisants.)",
+    "  recherche « Quel est le passage [2] qui indique comment le modèle DPR découpe Wikipédia ? » : 4 passage(s)",
+    "  recherche « DPR model Wikipedia chunking method » : 4 passage(s)",
+    "reflection 2 : La réponse indique le passage [1] alors que les éléments fournis indiquent le passage [2]; aucune justification n’est fournie et les éléments mentionnent aussi que les passages sont insuffisants."
+   ],
+   "llm_calls": 8,
+   "input_tokens": 3448,
+   "output_tokens": 1474,
+   "duration_s": 57.366,
+   "total_tokens": 4922
+  },
+  {
+   "id": "Q07",
+   "categorie": "documents",
+   "question": "Quels encodeurs DPR utilise-t-il ?",
+   "attendu": "deux BERT indépendants, d = 768",
+   "reponse": "Dans l’article, le modèle DPR repose sur **deux encodeurs distincts** :\n\n- un **encodeur de question** (noté \\(E_Q\\) ou EQ) qui transforme la question en un vecteur d‑dimension \\(d\\) ;  \n- un **encodeur de passage** (noté \\(E_P\\) ou EP) qui transforme chaque passage en un vecteur de même dimension, afin de pouvoir comparer les deux vecteurs par produit scalaire [2].\n\nCes deux encodeurs sont entraînés séparément (question et passage encoders) dans le cadre du modèle DPR [1].",
+   "sources": [
+    "dense_passage_retrieval.pdf p.5",
+    "dense_passage_retrieval.pdf p.3"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Dans l'article sur DPR, quels encodeurs sont utilisés par le modèle DPR ? » : succès",
+    "  recherche « Dans l'article sur DPR, quels encodeurs sont utilisés par le modèle DPR ? » : 4 passage(s)",
+    "reflection 1 : valide"
+   ],
+   "llm_calls": 3,
+   "input_tokens": 1407,
+   "output_tokens": 769,
+   "duration_s": 21.101,
+   "total_tokens": 2176
+  },
+  {
+   "id": "Q08",
+   "categorie": "documents",
+   "question": "Pourquoi DPR est-il moins bon que BM25 sur SQuAD ?",
+   "attendu": "fort recouvrement lexical et peu d'articles (biais)",
+   "reponse": "**Réponse combinée**\n\nLes auteurs avancent deux raisons principales pour lesquelles le modèle dense DPR obtient de moins bonnes performances que BM25 sur le jeu de données SQuAD :\n\n1. **Fort chevauchement lexical** – Les questions de SQuAD ont été rédigées après la lecture du passage source, ce qui crée une forte similarité de mots entre la question et le texte. Cette situation favorise les modèles basés sur la correspondance de termes, comme BM25, et désavantage les modèles d’encodage dense tels que DPR [1].\n\n2. **Biais lié à la taille du corpus** – SQuAD ne représente qu’un petit sous‑ensemble de Wikipédia. Cette limitation introduit un biais qui pénalise particulièrement les approches d’indexation dense (DPR) par rapport aux méthodes classiques de récupération lexicales (BM25) [2].\n\nCes deux facteurs expliquent donc l’écart de performance observé entre DPR et BM25 sur SQuAD [3].\n\n---\n\n**Contradictions éventuelles**  \nAucune contradiction n’est détectée entre les sources fournies.\n\n**Informations manquantes**  \n- Les résultats quantitatifs (ex. scores exacts de EM/F1) qui illustrent l’écart de performance.  \n- Les détails méthodologiques (paramètres de BM25, architecture de DPR, taille exacte du sous‑corpus utilisé).  \n- D’éventuelles analyses supplémentaires (ex. impact de la longueur des passages, variations selon les types de questions).  \n\nCes éléments seraient nécessaires pour une compréhension complète du phénomène.\n\n⚠️ Réponse non entièrement vérifiée.",
+   "sources": [
+    "dense_passage_retrieval.pdf p.5",
+    "dense_passage_retrieval.pdf p.5",
+    "dense_passage_retrieval.pdf p.5"
+   ],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Dans l'article sur DPR, quelles raisons sont données pour expliquer que DPR est moins performant que BM25 sur le jeu de données SQuAD ? » : succès",
+    "  recherche « Dans l'article sur DPR, quelles raisons sont données pour expliquer que DPR est moins performant que BM25 sur le jeu de données SQuAD ? » : 4 passage(s)",
+    "reflection 1 : La réponse couvre la question, mais la deuxième affirmation n'est pas correctement soutenue par les éléments fournis : le texte source cite la référence [3] pour le biais lié à la taille du corpus, alors que la réponse indique [2]. Cette incohérence signifie que toutes les affirmations ne sont pas correctement appuyées par les éléments.",
+    "plan : documents",
+    "agent documents « Dans l'article sur DPR, quelle référence est associée à l'explication du biais lié à la taille du corpus qui pénalise DPR par rapport à BM25 sur le jeu de données SQuAD ? » : succès",
+    "  recherche « Dans l'article sur DPR, quelle référence est associée à l'explication du biais lié à la taille du corpus qui pénalise DPR par rapport à BM25 sur le jeu de données SQuAD ? » : 4 passage(s)",
+    "reflection 2 : La réponse cite un élément [2] qui n'est pas présent dans les éléments fournis (seuls [1] et [3] sont disponibles). De plus, elle ne mentionne pas le passage de référence [4] comme source explicite. Ainsi, toutes les affirmations ne sont pas correctement soutenues par les éléments donnés."
+   ],
+   "llm_calls": 7,
+   "input_tokens": 3493,
+   "output_tokens": 1941,
+   "duration_s": 42.989,
+   "total_tokens": 5434
+  },
+  {
+   "id": "Q09",
+   "categorie": "documents",
+   "question": "Compare l'usage de BERT dans Sentence-BERT et dans DPR.",
+   "attendu": "réseau siamois contre deux encodeurs indépendants",
+   "reponse": "Je n'ai pas trouvé d'information suffisante pour répondre.\n\n⚠️ Réponse non entièrement vérifiée.",
+   "sources": [],
+   "trace": [
+    "garde-fou : accepté",
+    "plan : documents",
+    "agent documents « Compare l'usage de BERT dans Sentence-BERT et dans DPR. » : échec (Passages insuffisants.)",
+    "  recherche « Compare l'usage de BERT dans Sentence-BERT et dans DPR. » : 4 passage(s)",
+    "  recherche « BERT usage in Sentence-BERT vs DPR » : 4 passage(s)",
+    "reflection 1 : La réponse ne fournit pas la comparaison demandée entre l'usage de BERT dans Sentence-BERT et dans DPR ; elle se contente d'indiquer un manque d'information, ce qui ne répond pas à la question.",
+    "plan : documents",
+    "agent documents « Dans les articles sur Sentence-BERT et DPR, comment BERT est‑il utilisé respectivement dans chaque modèle, et quelles sont les différences principales d’utilisation entre les deux ? » : échec (Passages insuffisants.)",
+    "  recherche « Dans les articles sur Sentence-BERT et DPR, comment BERT est‑il utilisé respectivement dans chaque modèle, et quelles sont les différences principales d’utilisation entre les deux ? » : 4 passage(s)",
+    "  recherche « BERT usage differences in Sentence-BERT and DPR models » : 4 passage(s)",
+    "reflection 2 : La réponse ne fournit pas la comparaison demandée entre l'usage de BERT dans Sentence-BERT et dans DPR, donc elle ne répond pas à toute la question, même si l'affirmation d'insuffisance d'information est soutenue par les éléments fournis."
+   ],
+   "llm_calls": 10,
+   "input_tokens": 4462,
+   "output_tokens": 2070,
+   "duration_s": 63.149,
+   "total_tokens": 6532
+  }
+ ]
+}

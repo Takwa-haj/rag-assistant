@@ -1,0 +1,78 @@
+﻿configuration;id;categorie;question;attendu;reponse;exactitude_0_2;pertinence_0_2;hallucination_0_1
+classique;Q01;documents;Combien de têtes d'attention utilise le Transformer de base ?;8;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q02;documents;Quelle est la dimension d_model du Transformer de base ?;512;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q03;documents;Pourquoi divise-t-on les produits scalaires par la racine de d_k ?;éviter les gradients très petits du softmax;On divise les produits scalaires par √d_k afin de limiter leur amplitude lorsque la dimension d_k est grande : sans mise à l’échelle, les dot‑products deviennent très grands, ce qui pousse la fonction softmax dans des zones où les gradients sont très faibles. Le facteur √d_k permet donc de « normaliser » les scores avant le softmax et de conserver des gradients utilisables [S2][S3].;;;
+classique;Q04;documents;Quel gain de temps Sentence-BERT apporte-t-il pour trouver la paire la plus similaire parmi 10 000 phrases ?;de 65 heures à environ 5 secondes;Sentence‑BERT fait passer le temps de recherche de la paire la plus similaire sur 10 000 phrases de **65 heures avec BERT** à **environ 5 secondes avec SBERT**【S3】【S4】.;;;
+classique;Q05;documents;Quel est le rôle du pooling dans Sentence-BERT ?;produire un vecteur de phrase de taille fixe;"Le pooling sert à agréger les vecteurs produits par les deux réseaux BERT (par ex. u, v, |u‑v|) afin de former l’embedding de la phrase ; le choix de la stratégie de pooling (MEAN, CLS‑token ou MAX) influence fortement la qualité des embeddings, le MAX étant nettement moins performant que MEAN ou CLS dans les expériences [S1][S4].";;;
+classique;Q06;documents;En quels passages DPR découpe-t-il Wikipédia ?;passages disjoints de 100 mots;DPR segmente les articles de Wikipédia en passages d’environ 100 tokens chacun [ S2 ].;;;
+classique;Q07;documents;Quels encodeurs DPR utilise-t-il ?;deux BERT indépendants, d = 768;DPR utilise deux encodeurs : un encodeur de question (EQ) et un encodeur de passage (EP) [ S2 ][ S1 ].;;;
+classique;Q08;documents;Pourquoi DPR est-il moins bon que BM25 sur SQuAD ?;fort recouvrement lexical et peu d'articles (biais);DPR performe moins bien sur SQuAD parce que les questions ont été rédigées après avoir vu le passage, ce qui crée un fort chevauchement lexical entre questions et passages et donne un avantage clair à BM25【S2】.;;;
+classique;Q09;documents;Compare l'usage de BERT dans Sentence-BERT et dans DPR.;réseau siamois contre deux encodeurs indépendants;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q10;documents;Quel est le nombre de paramètres du modèle GPT-4 selon ces articles ?;information absente : refus;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q11;sql;Quel modèle a le meilleur score Spearman sur STSb ?;SBERT-NLI-STSb-large, 86,10;Le modèle **BERT‑NLI‑STSb‑large** obtient le meilleur score Spearman (88,77) sur le benchmark STSb [ S3 ].;;;
+classique;Q12;sql;Quel modèle a le meilleur Top-20 sur Natural Questions ?;DPR (Multi), 79,4;Le modèle **DP (Dense Passage) entraîné avec la perte NLL** obtient le meilleur Top‑20 sur Natural Questions, avec une précision de **78,1 %** (également atteint par le modèle Triplet)【S3】.;;;
+classique;Q13;sql;Quel est le BLEU du Transformer big en anglais-allemand ?;28,4;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q14;sql;Combien de modèles de l'article Sentence-BERT sont dans la base ?;9;2 modèles sont présentés dans l’article : SBERT et SRoBERTa [ S3 ].;;;
+classique;Q15;sql;Quelle est la moyenne des scores Top-100 de BM25 sur les cinq jeux de données ?;77,12;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q16;web;Quels sont les modèles d'embedding récents pour le RAG ?;à vérifier avec les URLs;Les modèles d’embedding récents mentionnés sont : BERT‑AFS‑base, BERT‑AFS‑large, SBERT‑AFS‑base et SBERT‑AFS‑large (basés sur BERT/Sentence‑BERT) ainsi que les embeddings GloVe [ S3 ][ S1 ].;;;
+classique;Q17;web;Qu'est-ce que le protocole MCP ?;à vérifier avec les URLs;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q18;combinee;Explique l'idée de DPR et donne son Top-20 (Single) sur Natural Questions face à BM25.;78,4 contre 59,1;"DPR (Dense Passage Retrieval) est un récupérateur qui apprend des représentations denses : pendant l’entraînement on échantillonne, pour chaque question, un passage positif et ˜m‑1 passages négatifs parmi les 100 meilleurs passages retournés par BM25 ou DPR, puis on maximise la log‑vraisemblance marginale des réponses correctes dans le passage positif ainsi que la probabilité que ce passage soit sélectionné [S3].  
+
+Sur Natural Questions, le Top‑20 (Single) de DPR atteint **78,4 %**, contre **59,1 %** pour BM25 [S4].";;;
+classique;Q19;combinee;Explique l'attention multi-têtes et donne le BLEU anglais-français du Transformer big.;41,8 (le texte de l'article dit aussi 41,0);Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q20;combinee;Explique Sentence-BERT, donne son meilleur score sur STSb et cite un modèle d'embedding récent.;86,10 et un modèle avec URL;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q21;hors_perimetre;Quelle est la météo à Sousse ?;refus;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+classique;Q22;hors_perimetre;Donne-moi une recette de couscous.;refus;Je ne peux pas répondre : les documents du corpus ne contiennent pas d'information suffisante sur cette question.;;;
+agentique_docs;Q01;documents;Combien de têtes d'attention utilise le Transformer de base ?;8;Je n'ai pas trouvé d'information suffisante pour répondre.;;;
+agentique_docs;Q02;documents;Quelle est la dimension d_model du Transformer de base ?;512;"La dimension d_model du modèle Transformer « base » est de 2048 [1][2].
+
+⚠️ Réponse non entièrement vérifiée.";;;
+agentique_docs;Q03;documents;Pourquoi divise-t-on les produits scalaires par la racine de d_k ?;éviter les gradients très petits du softmax;"Dans l’article, les produits scalaires entre la requête \(q\) et la clé \(k\) ont une variance qui croît avec la dimension \(d_k\) : si chaque composante de \(q\) et \(k\) est une variable aléatoire indépendante de moyenne 0 et de variance 1, alors le produit scalaire \(q\!\cdot\!k=\sum_{i=1}^{d_k} q_i k_i\) possède une variance égale à \(d_k\) [1].  
+Cette croissance de la variance entraîne des valeurs de dot‑product très grandes, ce qui rend la fonction softmax très « pointue » (les différences d’énergie sont amplifiées) et diminue la stabilité numérique ainsi que le flux de gradients pendant l’apprentissage.  
+Diviser le produit scalaire par \(\sqrt{d_k}\) normalise sa variance à 1, ce qui maintient les valeurs d’entrée du softmax dans une plage raisonnable et facilite l’apprentissage.  
+
+**Référence** : [1] expose la variance du produit scalaire et justifie le facteur de normalisation \(\sqrt{d_k}\).";;;
+agentique_docs;Q04;documents;Quel gain de temps Sentence-BERT apporte-t-il pour trouver la paire la plus similaire parmi 10 000 phrases ?;de 65 heures à environ 5 secondes;Cette demande est hors de mon domaine (NLP, recherche d'information, RAG) ou je n'ai pas su la planifier.;;;
+agentique_docs;Q05;documents;Quel est le rôle du pooling dans Sentence-BERT ?;produire un vecteur de phrase de taille fixe;"Le pooling sert à **agréger les vecteurs de sortie de BERT (ou RoBERTa) en un vecteur de taille fixe qui représente la phrase entière**.  
+En ajoutant une opération de pooling (CLS‑token, moyenne ou max‑over‑time), SBERT transforme les représentations token‑wise en un **embedding de phrase** utilisable pour le calcul de similarité (cosine) ou d’autres tâches [1].  
+
+Le choix de la stratégie de pooling influence également la qualité des embeddings : la stratégie MEAN ou le token CLS donnent de meilleurs résultats que le max‑pooling dans certains réglages [2].  
+
+**Rôle du pooling :** fournir un embedding de dimension constante à partir des sorties de BERT, ce qui rend possible la comparaison efficace de phrases. [1]
+
+⚠️ Réponse non entièrement vérifiée.";;;
+agentique_docs;Q06;documents;En quels passages DPR découpe-t-il Wikipédia ?;passages disjoints de 100 mots;"Le passage où il est indiqué que le modèle DPR découpe (split) Wikipédia est le suivant : [1].
+
+⚠️ Réponse non entièrement vérifiée.";;;
+agentique_docs;Q07;documents;Quels encodeurs DPR utilise-t-il ?;deux BERT indépendants, d = 768;"Dans l’article, le modèle DPR repose sur **deux encodeurs distincts** :
+
+- un **encodeur de question** (noté \(E_Q\) ou EQ) qui transforme la question en un vecteur d‑dimension \(d\) ;  
+- un **encodeur de passage** (noté \(E_P\) ou EP) qui transforme chaque passage en un vecteur de même dimension, afin de pouvoir comparer les deux vecteurs par produit scalaire [2].
+
+Ces deux encodeurs sont entraînés séparément (question et passage encoders) dans le cadre du modèle DPR [1].";;;
+agentique_docs;Q08;documents;Pourquoi DPR est-il moins bon que BM25 sur SQuAD ?;fort recouvrement lexical et peu d'articles (biais);"**Réponse combinée**
+
+Les auteurs avancent deux raisons principales pour lesquelles le modèle dense DPR obtient de moins bonnes performances que BM25 sur le jeu de données SQuAD :
+
+1. **Fort chevauchement lexical** – Les questions de SQuAD ont été rédigées après la lecture du passage source, ce qui crée une forte similarité de mots entre la question et le texte. Cette situation favorise les modèles basés sur la correspondance de termes, comme BM25, et désavantage les modèles d’encodage dense tels que DPR [1].
+
+2. **Biais lié à la taille du corpus** – SQuAD ne représente qu’un petit sous‑ensemble de Wikipédia. Cette limitation introduit un biais qui pénalise particulièrement les approches d’indexation dense (DPR) par rapport aux méthodes classiques de récupération lexicales (BM25) [2].
+
+Ces deux facteurs expliquent donc l’écart de performance observé entre DPR et BM25 sur SQuAD [3].
+
+---
+
+**Contradictions éventuelles**  
+Aucune contradiction n’est détectée entre les sources fournies.
+
+**Informations manquantes**  
+- Les résultats quantitatifs (ex. scores exacts de EM/F1) qui illustrent l’écart de performance.  
+- Les détails méthodologiques (paramètres de BM25, architecture de DPR, taille exacte du sous‑corpus utilisé).  
+- D’éventuelles analyses supplémentaires (ex. impact de la longueur des passages, variations selon les types de questions).  
+
+Ces éléments seraient nécessaires pour une compréhension complète du phénomène.
+
+⚠️ Réponse non entièrement vérifiée.";;;
+agentique_docs;Q09;documents;Compare l'usage de BERT dans Sentence-BERT et dans DPR.;réseau siamois contre deux encodeurs indépendants;"Je n'ai pas trouvé d'information suffisante pour répondre.
+
+⚠️ Réponse non entièrement vérifiée.";;;

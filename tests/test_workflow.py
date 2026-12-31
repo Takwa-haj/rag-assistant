@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.graph.workflow import construire, demander  # noqa: E402
 
 OK = json.dumps({"valide": True})
+
 KO = json.dumps({"valide": False, "probleme": "incomplet"})
 
 
